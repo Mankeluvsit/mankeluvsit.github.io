@@ -1407,3 +1407,6 @@ pre,pre code{font-size:13px;line-height:1.5;letter-spacing:0}
 #filepath{color:var(--fg-3,#71717a)!important;font-size:12px!important}
 .msg .body tr:last-child td{border-bottom:0}
 #filelist .f:hover{background:var(--bg-2,#121214);color:var(--fg-1,#f4f4f5)}
+#side h1{height:45px;margin:0 0 10px;padding:0 12px;display:flex;align-items:center;border-bottom:1px solid var(--line-1,#232326)}
+#canvas header{min-height:45px;padding:8px 12px}
+#filepath{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}
