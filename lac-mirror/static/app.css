@@ -1362,3 +1362,5 @@ pre{border-color:var(--line-1,#232326)}
 body:has(#planbanner.open) #acpop{bottom:calc(100% + 51px)!important}
 .hk{display:inline-flex;align-items:center;justify-content:center;height:16px;min-width:16px;padding:0 4px;margin-left:6px;font-size:10px;color:var(--fg-3,#71717a);background:var(--bg-2,#121214);border:1px solid var(--line-1,#232326);border-radius:4px}
 .copied{color:var(--fg-1,#f4f4f5)!important;border-color:var(--line-2,#343438)!important}
+#pluginsmodal .empty,#pluginsmodal p{color:var(--fg-3,#71717a)}
+#offlinebar{border-bottom:1px solid rgba(234,179,8,.35)!important}
