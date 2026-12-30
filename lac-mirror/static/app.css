@@ -566,3 +566,4 @@ pre{padding-top:12px}
 .cvrow2{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
 .modalhead{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
 .helpgrid{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;align-items:center}
+.cvrow2 button{padding:4px 8px}
