@@ -2870,7 +2870,7 @@ document.addEventListener("keydown",e=>{
   const cv=document.getElementById("canvas");
   if(cv?.classList.contains("open")){cv.classList.remove("open");return}
   const st=document.getElementById("settings");
-  if(st&&st.style.display!=="none"&&st.offsetParent!==null){st.style.display="none";return}
+  if(st&&(st.classList.contains("open")||st.offsetParent!==null)){st.classList.remove("open");document.getElementById("gear")?.classList.remove("on");st.style.display="";return}
   const fp=document.getElementById("filepanel");
   if(fp?.classList.contains("open")){fp.classList.remove("open");return}
 });

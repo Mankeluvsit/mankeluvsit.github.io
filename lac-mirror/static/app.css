@@ -1327,3 +1327,4 @@ pre .codeacts button{position:static!important;opacity:.7}
 body.mode-create #modechip,.preset[data-p="create"].on{background:#ececf1!important;color:#000!important;border-color:#ececf1!important}
 #temp{width:72px}
 input[type=number]::-webkit-inner-spin-button{opacity:.4}
+#temp{width:76px!important}
