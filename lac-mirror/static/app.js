@@ -374,7 +374,7 @@ function renderSidebar(){
     const leftover=rest.filter(c=>!used.has(c.id));
     if(leftover.length)html+='<div class="chatgrp">Chats</div>'+leftover.map(chatItemHtml).join("");
   }
-  if(!html)html='<div class="chatempty">No chats yet — start one above.</div>';
+  if(!html)html='<div class="chatempty">'+(q?"No matching chats.":"No chats yet — start one above.")+"</div>";
   $("chats").innerHTML=html;
   document.querySelectorAll("[data-ftoggle]").forEach(el=>el.onclick=e=>{
     if(e.target.dataset.fnew||e.target.dataset.fedit||e.target.dataset.fdel)return;
@@ -475,7 +475,7 @@ async function retryWithModel(i,sel){
 }
 async function editMsg(i){
   const c=cur();if(!c||aborter)return;
-  const t=await uiPrompt("Edit message (creates a new branch):",c.msgs[i].content);
+  const t=await modalBox("<b>Edit message (creates a new branch)</b><textarea style='width:100%;height:40vh;background:#070708;border:1px solid #262626;color:#fff;padding:9px;border-radius:8px;margin-top:10px;font:inherit'>"+esc(c.msgs[i].content)+"</textarea><div style='display:flex;gap:8px;margin-top:12px;justify-content:flex-end'><button class='ghost' data-v=''>Cancel</button><button class='ghost' data-ok='1'>Save</button></div>");
   if(t===null||!t.trim())return;
   const bid=forkBranchAt(c,i);
   if(c.msgs[i].role==="assistant"){
@@ -1527,7 +1527,7 @@ function applyMode(){
   document.body.classList.add("mode-"+preset);
   document.querySelectorAll(".preset").forEach(x=>x.classList.toggle("on",x.dataset.p===preset));
   const mi=MODEINFO[preset];
-  $("sb-mode").textContent=mi.icon+" "+preset+(planMode?" · plan":"")+(webMode?" · web":"");
+  $("sb-mode").textContent=preset+(planMode?" · plan":"")+(webMode?" · web":"");
   $("input").placeholder=mi.ph;
   $("planbtn").classList.toggle("on",planMode);
   $("planbanner").classList.toggle("open",planMode);
@@ -2068,7 +2068,7 @@ $("impfile").onchange=async e=>{
 };
 $("gear").onclick=()=>{const o=$("settings").classList.toggle("open");$("gear").classList.toggle("on",o)};
 let fontPx=Math.round(clampNum(lsGet("lac_font",15),12,20,15));
-const applyFont=()=>{document.body.style.fontSize=fontPx+"px";lsSet("lac_font",fontPx)};
+const applyFont=()=>{document.documentElement.style.setProperty("--msg-font",fontPx+"px");lsSet("lac_font",fontPx)};
 applyFont();
 $("fontup").onclick=()=>{fontPx=Math.min(20,fontPx+1);applyFont()};
 $("fontdown").onclick=()=>{fontPx=Math.max(12,fontPx-1);applyFont()};

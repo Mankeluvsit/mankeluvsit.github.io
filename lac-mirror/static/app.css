@@ -567,3 +567,8 @@ pre{padding-top:12px}
 .modalhead{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
 .helpgrid{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;align-items:center}
 .cvrow2 button{padding:4px 8px}
+.msg .body{font-size:var(--msg-font,14.5px)!important}
+#composer.create,#input.create{border-color:var(--border)!important}
+#planbanner button{border-color:var(--border)!important}
+#webbtn.on{background:#ececf1!important;color:#000!important;border-color:#ececf1!important}
+#model,#model2,#submodel{width:240px;text-overflow:ellipsis;overflow:hidden}
