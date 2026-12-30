@@ -1752,7 +1752,7 @@ async function loadFiles(path){
     openCanvas(el.dataset.name,content,full);
   });
 }
-$("filesbtn")?.addEventListener("click",()=>{$("filepanel").classList.toggle("open");loadFiles(activeWorkspace())});
+$("filesbtn")?.addEventListener("click",()=>{if(window.innerWidth<1600)$("canvas")?.classList.remove("open");$("filepanel").classList.toggle("open");loadFiles(activeWorkspace())});
 $("fileclose")?.addEventListener("click",()=>$("filepanel").classList.remove("open"));
 $("fileup")?.addEventListener("click",()=>loadFiles(filePath.replace(/\/[^\/]+$/,"")||"~"));
 $("filesetws")?.addEventListener("click",()=>{setWorkspace(filePath);uiAlert("Workspace set to "+filePath)});
@@ -1778,7 +1778,7 @@ function renderCanvasBody(){
     $("canvasbody").innerHTML="<pre><code>"+esc(String(canvasState.content).slice(0,120000))+"</code></pre>";
   }
 }
-function openCanvas(title,content,path){
+function openCanvas(title,content,path){if(window.innerWidth<1600)$("filepanel")?.classList.remove("open");
   const str=String(content||"");
   const isHtml=/\.(html?|svg)$/i.test(title)||/^\s*(<!doctype html|<html|<svg)/i.test(str);
   const prev=canvasVersions[title]||[];
@@ -2846,3 +2846,16 @@ setTimeout(()=>{try{renderMinimap();renderFollowups()}catch(e){}},1500);
 try{document.getElementById("workspace")?.appendChild(document.getElementById("filepanel"))}catch(e){}
 
 document.addEventListener("keydown",e=>{if(e.key==="Escape")document.querySelector("[data-action=close-plugins]")?.click()});
+
+/* global Escape stack */
+document.addEventListener("keydown",e=>{
+  if(e.key!=="Escape")return;
+  const pop=document.getElementById("ctxpop");
+  if(pop?.classList.contains("open")){pop.classList.remove("open");return}
+  const sr=document.getElementById("sysrow");
+  if(sr&&sr.style.display==="block"){sr.style.display="none";return}
+  const cv=document.getElementById("canvas");
+  if(cv?.classList.contains("open")){cv.classList.remove("open");return}
+  const fp=document.getElementById("filepanel");
+  if(fp?.classList.contains("open")){fp.classList.remove("open");return}
+});
