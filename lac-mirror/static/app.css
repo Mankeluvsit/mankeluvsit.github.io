@@ -554,3 +554,15 @@ body.generating #bar:after{opacity:1!important;height:1px!important;
 #canvas header{row-gap:6px}
 pre{padding-top:34px}
 pre .codebtns{top:4px;right:6px}
+.codehead{display:flex;align-items:center;justify-content:space-between;height:28px;padding:0 6px 0 10px;
+ background:#0f0f12;border-bottom:1px solid var(--border);margin:-12px -14px 10px;border-radius:10px 10px 0 0}
+.codelang{color:var(--muted);font-size:11px;text-transform:lowercase}
+.codeacts{display:flex;gap:4px}
+pre .codeacts button{position:static!important;opacity:.7}
+pre{padding-top:12px}
+.cvhead{display:block!important}
+.cvrow1{display:flex;align-items:center;gap:8px}
+.cvrow1 #canvastitle{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#aaa;font-size:12.5px}
+.cvrow2{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.modalhead{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.helpgrid{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;align-items:center}

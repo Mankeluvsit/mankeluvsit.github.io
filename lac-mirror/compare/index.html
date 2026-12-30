@@ -99,19 +99,21 @@
 
 <aside id="canvas" aria-label="Artifact Canvas">
   <div id="canvasgrip" title="Drag to resize canvas"></div>
-  <header>
-    <b>Canvas</b>
-    <span id="canvastitle" style="color:#aaa;font-size:12.5px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1"></span>
+  <header class="cvhead">
+    <div class="cvrow1"><b>Canvas</b>
+    <span id="canvastitle"></span>
+    <button class="ghost" id="cvclose" aria-label="Close Canvas"><svg class="ico"><use href="#i-x"/></svg></button></div>
+    <div class="cvrow2">
     <button class="ghost cvtab on" id="cvprevbtn">Preview</button>
     <button class="ghost cvtab" id="cvsrcbtn">Source</button>
     <button class="ghost" id="cvdiff" title="Git diff of workspace">Diff</button>
-    <button class="ghost" id="cvprevver" title="Previous version">‹v</button>
-    <button class="ghost" id="cvnextver" title="Next version">v›</button>
+    <button class="ghost" id="cvprevver" title="Previous version">Prev</button>
+    <button class="ghost" id="cvnextver" title="Next version">Next</button>
     <button class="ghost" id="cvedit" title="Edit and save back to file">Edit</button>
     <button class="ghost" id="cvcopy">Copy</button>
     <button class="ghost" id="cvdl">Download</button>
     <button class="ghost" id="cvattach">Attach</button>
-    <button class="ghost" id="cvclose" aria-label="Close Canvas">×</button>
+    </div>
   </header>
   <div id="canvasbody"></div>
 </aside>
@@ -126,7 +128,7 @@
     <button class="ghost" id="fileclose" aria-label="Close file browser">×</button>
   </header>
   <div style="padding:8px 12px;display:flex;gap:6px">
-    <button class="ghost" id="fileup">⬆ Up</button>
+    <button class="ghost" id="fileup">Up</button>
     <button class="ghost" id="filesetws" title="Set current folder as active workspace for this chat">Set workspace</button>
   </div>
   <div id="filelist"></div>

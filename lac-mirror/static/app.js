@@ -143,7 +143,7 @@ function md(s){
       const rawCode=parts[i];
       const run=(lang==="python"||lang==="py"||lang==="bash"||lang==="sh")
         ?'<button class="runbtn" data-action="run-code" data-lang="'+esc(lang)+'">Run</button>'
-        :((lang==="html"||lang==="svg")?'<button class="runbtn" data-action="preview-html">👁 preview</button>':"");
+        :((lang==="html"||lang==="svg")?'<button class="runbtn" data-action="preview-html">Preview</button>':"");
       const openCv='<button class="canvasbtn" data-action="open-canvas" data-lang="'+esc(lang)+'">Canvas</button>';
       let code;
       if(["python","py","js","javascript","bash","sh","ts","typescript"].includes(lang)){
@@ -157,7 +157,7 @@ function md(s){
         }
         code+=esc(rawCode.slice(last));
       }else code=esc(rawCode);
-      h+='<pre>'+openCv+run+'<button class="copy" data-action="copy-pre">Copy</button><code>'+code+"</code></pre>";
+      h+='<pre><div class="codehead"><span class="codelang">'+esc(lang||"code")+'</span><span class="codeacts">'+openCv+run+'<button class="copy" data-action="copy-pre">Copy</button></span></div><code>'+code+"</code></pre>";
     }else if(i%3===0){
       const lines=parts[i].split("\n");let out=[],tbl=[];
       const flushTbl=()=>{
@@ -199,12 +199,12 @@ function md(s){
   return h;
 }
 function copyPre(btn){
-  const code=btn.parentElement.querySelector("code");
+  const code=btn.closest("pre").querySelector("code");
   if(code)navigator.clipboard.writeText(code.textContent||"");
   const old=btn.textContent;btn.textContent="copied";setTimeout(()=>btn.textContent=old,1200);
 }
 async function runCode(btn,lang){
-  const code=btn.parentElement.querySelector("code").textContent;
+  const code=btn.closest("pre").querySelector("code").textContent;
   const cmd=(lang==="bash"||lang==="sh")?code:"python3 - <<'PYEOF'\n"+code+"\nPYEOF";
   if(!await uiConfirm("Run this "+lang+" code on Bazzite?\n\n"+code.slice(0,1200)))return;
   btn.textContent="running…";
@@ -1775,7 +1775,14 @@ function renderCanvasBody(){
       :l.startsWith("-")&&!l.startsWith("---")?'<span class="diff-del">'+esc(l)+"</span>"
       :l.startsWith("@@")?'<span style="color:#06b6d4">'+esc(l)+"</span>":esc(l)).join("\n")+"</code></pre>";
   }else{
-    $("canvasbody").innerHTML="<pre><code>"+esc(String(canvasState.content).slice(0,120000))+"</code></pre>";
+    {const raw=String(canvasState.content).slice(0,120000);
+    const re=/(#[^\n]*|\/\/[^\n]*)|("[^"\n]*"|'[^'\n]*')|\b(def|class|return|import|from|if|else|elif|for|while|function|const|let|var|async|await|echo|then|fi|do|done|try|except|finally)\b|\b(\d+(?:\.\d+)?)\b/g;
+    let last=0,code="";
+    for(const m of raw.matchAll(re)){code+=esc(raw.slice(last,m.index));
+      code+='<span class="'+(m[1]?"com":m[2]?"str":m[3]?"kw":"num")+'">'+esc(m[0])+"</span>";
+      last=m.index+m[0].length}
+    code+=esc(raw.slice(last));
+    $("canvasbody").innerHTML="<pre><code>"+code+"</code></pre>"}
   }
 }
 function openCanvas(title,content,path){if(window.innerWidth<1600)$("filepanel")?.classList.remove("open");
@@ -1789,7 +1796,7 @@ function openCanvas(title,content,path){if(window.innerWidth<1600)$("filepanel")
   $("canvas").classList.add("open");
 }
 function openCodeCanvas(btn,lang){
-  const code=btn.parentElement.querySelector("code")?.textContent||"";
+  const code=btn.closest("pre").querySelector("code")?.textContent||"";
   const ext=lang||"txt";
   openCanvas("artifact."+ext,code,"");
 }
@@ -1820,7 +1827,7 @@ const _cvdiff=$("cvdiff");if(_cvdiff)_cvdiff.onclick=()=>openGitDiffCanvas();
 
 /* Preview inline HTML/SVG */
 function previewHtml(btn){
-  const code=btn.parentElement.querySelector("code").textContent;
+  const code=btn.closest("pre").querySelector("code").textContent;
   openCanvas("preview.html",code,"");
 }
 
@@ -2013,14 +2020,19 @@ $("compact").onclick=async()=>{
   }catch(e){uiAlert("Compact failed: "+e.message)}
   $("compact").textContent="Compact";endGeneration();
 };
-$("help").onclick=()=>uiAlert(
-"SHORTCUTS\nEnter send · Shift+Enter newline · Esc stop/close\nCtrl+K new chat · Ctrl+P palette · Ctrl+Shift+F search\nHold mic push-to-talk · paste image to attach · drop files\n\n"+
-"COMPOSER\n!command shell · @path attach file · /skill:name skill\n\n"+
-"SLASH\n/new /clear /compact /undo /chat /code /create /plan /agent /web\n"+
-"/model name · /workspace path · /folder · /diff [path]\n"+
-"/macro set|del|list · /snip set|del|list · /stars · /archived\n"+
-"/trash [restore] · /export [html] · /idle N · /privacy [off]\n"+
-"/maintain · /telemetry · /skill [name] · /memory");
+$("help").onclick=()=>{
+  const ov=document.createElement("div");ov.className="modalov";ov.id="helpov";
+  ov.innerHTML='<div class="modal" role="dialog" aria-label="Help"><div class="modalhead"><b>Help</b><button class="ghost" id="helpclose" aria-label="Close help"><svg class="ico"><use href="#i-x"/></svg></button></div>'+
+  '<div class="helpgrid">'+
+  [["Enter","send"],["Shift+Enter","newline"],["Esc","stop / close"],["Ctrl+K","new chat"],["Ctrl+P","palette"],["Ctrl+Shift+F","search chats"],["!command","shell"],["@path","attach file"],["/skill:name","skill"],["/new /clear /compact","slash commands"]].map(r=>'<span><kbd>'+r[0]+'</kbd></span><span>'+r[1]+'</span>').join("")+
+  '</div></div>';
+  document.body.appendChild(ov);
+  const close=()=>{ov.remove();document.removeEventListener("keydown",onKey)};
+  const onKey=e=>{if(e.key==="Escape")close()};
+  document.addEventListener("keydown",onKey);
+  ov.addEventListener("click",e=>{if(e.target===ov)close()});
+  ov.querySelector("#helpclose").onclick=close;
+};
 $("expall").onclick=async()=>{
   const btn=$("expall");
   if(btn._u)URL.revokeObjectURL(btn._u);
@@ -2114,7 +2126,7 @@ const PALETTE=[
   ["Compact context","",()=>$("compact").click()],
   ["Export chat (.md)","",()=>$("export").click()],
   ["Settings","",()=>$("gear").click()],
-  ["◐ Toggle compact density","",()=>document.body.classList.toggle("compact")],
+  ["Toggle compact density","",()=>document.body.classList.toggle("compact")],
   ["Clear session approvals","",()=>{sessionAllows.clear();saveSessionAllows();uiAlert("Session approvals cleared.")}],
   ["Remove empty/test chats","",async()=>{
     const targets=chats.filter(c=>c.msgs.length<=2||/test/i.test(c.title));
