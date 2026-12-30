@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Local AI Chat</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2222%22 fill=%22%23052e16%22/><text x=%2250%25%22 y=%2268%25%22 text-anchor=%22middle%22 font-size=%2262%22 fill=%22%2322c55e%22>◈</text></svg>">
+<meta name="theme-color" content="#000000">
+<link rel="stylesheet" href="../static/app.css"><link rel="manifest" href="../static/manifest.json"></head><body><div id="scrim"></div>
+<aside id="side">
+  <div id="resizer"></div>
+  <h1><span class="brand">◈ LOCAL AI</span><button class="ghost" id="sideclose" style="display:none" aria-label="Close sidebar">✕</button></h1>
+  <div id="side-actions">
+    <button id="new">+ New chat</button>
+    <button id="newfolder" title="Create folder / project">+ Folder</button>
+    <button id="comparebtn" title="Compare: opens a new tab with two chats side by side, synced scroll, one prompt to both">Compare</button>
+  </div>
+  <input id="search" placeholder="Search chats…" aria-label="Search chats">
+  <div id="side-tools">
+    <button id="expall" title="Export all chats as JSON">Export</button>
+    <button id="impall" title="Import chats JSON">Import</button>
+    <button id="filesbtn" title="Browse workspace files">Files</button>
+    <button id="pluginsbtn" title="Tools, skills &amp; MCP servers">Tools</button>
+    <input type="file" id="impfile" hidden accept=".json">
+  </div>
+  <div id="wsrow">
+    <button id="wsbtn" title="Active workspace folder (scopes Files &amp; @ suggestions)">Workspace: ~</button>
+  </div>
+  <div id="todopanel"></div>
+  <div id="chats"></div>
+  <details id="activitypanel" open><summary>Activity</summary><div id="activity">…</div></details>
+  <details id="sysinfo"><summary>System</summary><div id="syslist">…</div></details>
+  <details id="backends" open><summary>Backends</summary><div id="belist">checking…</div></details>
+</aside>
+<div id="sidebackdrop"></div>
+
+<div id="workspace">
+<main id="main">
+  <div id="bar">
+    <button id="menubtn" aria-label="Toggle sidebar">☰</button>
+    <select id="model" title="Model" aria-label="Model"></select>
+    <span id="ctxwrap" title="Click for context budget breakdown" role="button" tabindex="0"><span id="ctxbar"><div id="ctxfill"></div></span><span id="ctxtext">ctx</span></span>
+    <span id="vrambadge" title="Active VRAM owner — click to manage/unload" role="button" tabindex="0">VRAM: …</span>
+    <span id="usage"></span>
+    <button class="preset on" data-p="chat">Chat</button>
+    <button class="preset" data-p="code">Code</button>
+    <button class="preset" data-p="create">Create</button>
+    <button class="preset" data-p="codex">Codex</button>
+    <button id="planbtn" title="Plan mode: read &amp; search only, no writes or commands">Plan</button>
+    <button id="webbtn" title="Web search toggle: enables SearXNG web_search + fetch_url without full agent tools">Web</button>
+    <label id="agentwrap" title="Model can read files and search the web freely; writes and commands ask you first"><input type="checkbox" id="agent"> Agent</label>
+    <button id="gear" title="Settings" aria-label="Settings">⚙</button>
+  </div>
+  <div id="settings">
+    <label><input type="checkbox" id="jsonmode"> strict JSON</label><label>thinking <select id="think"><option value="none" selected>off</option><option value="low">low</option><option value="medium">medium</option><option value="high">high</option></select></label>
+    <label>temp <input id="temp" type="number" step="0.1" min="0" max="2" value="0.7" style="width:58px"></label>
+    <label>max tokens <input id="maxtok" type="number" step="256" min="0" value="4096" style="width:78px"></label>
+    <button id="sysbtn">System prompt</button>
+    <button id="export">Export .md</button>
+    <label title="Read-only shell commands run without a popup"><input type="checkbox" id="autoread" checked> auto read-only</label>
+    <label title="Keep Ollama model loaded in VRAM"><input type="checkbox" id="keepwarm"> keep loaded</label>
+    <label>compare <select id="model2"><option value="">off</option></select></label>
+    <label title="Model used for delegate subagents">subagent <select id="submodel"><option value="">auto (coding-free)</option></select></label>
+    <span id="histwrap" title="Tokens per request (in+out), last 30"><canvas id="hist" width="160" height="30"></canvas></span>
+    <button id="compact" title="Summarize older messages to free context">Compact</button>
+    <button id="fontdown" title="Smaller text">A−</button>
+    <button id="fontup" title="Bigger text">A+</button>
+    <button id="help" title="Keyboard shortcuts">?</button>
+    <span id="status" style="font-size:12px;color:#888"></span>
+  </div>
+  <div id="offlinebar" role="alert" style="display:none;background:#3a2a05;color:#fbbf24;padding:8px 14px;font-size:13px;border-bottom:1px solid #92400e"></div>
+  <div id="msgs" role="log" aria-label="Conversation"><div id="stickyprompt"></div><div class="wrap" id="msgwrap"></div></div>
+  <div id="sysrow"><textarea id="sys" rows="3" aria-label="System prompt"></textarea></div>
+  <div id="planbanner">
+    <span class="ptext"><b>Plan mode active</b> — read &amp; search only. File writes, edits, and shell commands are locked.</span>
+    <button id="execplanbtn">🔨 Build &amp; Execute</button>
+  </div>
+  <div id="composer">
+    <div id="acpop" role="listbox" aria-label="Autocomplete suggestions"></div>
+    <div class="wrap">
+      <button id="attach" title="Attach an image or text file" aria-label="Attach file">+</button>
+      <button id="mic" title="Voice input (Speaches STT / browser fallback)" aria-label="Voice input">Mic</button>
+      <input type="file" id="file" hidden accept="image/*,.txt,.md,.py,.js,.ts,.json,.csv,.log,.sh,.html,.css,.yaml,.yml,.toml">
+      <textarea id="input" rows="1" placeholder="Message your local model…  (! shell · @file · /cmd · /skill:)"></textarea>
+      <span id="imgchip"></span><span id="tokest"></span>
+      <button id="send">Send</button>
+    </div>
+  </div>
+  <div id="statusbar">
+    <span id="sb-mode"></span>
+    <span id="sb-model"></span>
+    <span id="sb-state" role="status" aria-live="polite">idle</span>
+    <span class="sb-right">
+      <span id="sb-ws"></span>
+      <span id="sb-git"></span>
+      <span id="sb-allow" style="cursor:pointer" title="Click to clear session approvals"></span>
+    </span>
+  </div>
+</main>
+
+<aside id="canvas" aria-label="Artifact Canvas">
+  <div id="canvasgrip" title="Drag to resize canvas"></div>
+  <header>
+    <b>🎨 Canvas</b>
+    <span id="canvastitle" style="color:#aaa;font-size:12.5px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1"></span>
+    <button class="ghost cvtab on" id="cvprevbtn">Preview</button>
+    <button class="ghost cvtab" id="cvsrcbtn">Source</button>
+    <button class="ghost" id="cvdiff" title="Git diff of workspace">Diff</button>
+    <button class="ghost" id="cvprevver" title="Previous version">‹v</button>
+    <button class="ghost" id="cvnextver" title="Next version">v›</button>
+    <button class="ghost" id="cvedit" title="Edit and save back to file">Edit</button>
+    <button class="ghost" id="cvcopy">Copy</button>
+    <button class="ghost" id="cvdl">Download</button>
+    <button class="ghost" id="cvattach">Attach</button>
+    <button class="ghost" id="cvclose" aria-label="Close Canvas">✕</button>
+  </header>
+  <div id="canvasbody"></div>
+</aside>
+</div>
+
+<div id="ctxpop" role="dialog" aria-label="Context budget breakdown"></div>
+
+<div id="filepanel" aria-label="Workspace files">
+  <header>
+    <b>Files</b>
+    <span id="filepath" style="color:#888;font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1"></span>
+    <button class="ghost" id="fileclose" aria-label="Close file browser">✕</button>
+  </header>
+  <div style="padding:8px 12px;display:flex;gap:6px">
+    <button class="ghost" id="fileup">⬆ Up</button>
+    <button class="ghost" id="filesetws" title="Set current folder as active workspace for this chat">Set workspace</button>
+  </div>
+  <div id="filelist"></div>
+</div>
+
+<button id="scrolldown" title="Scroll to bottom" aria-label="Scroll to bottom">↓</button>
+<div id="palette" role="dialog" aria-modal="true" aria-label="Command palette">
+  <div class="box"><input id="palinput" placeholder="Type a command…"><div id="pallist"></div></div>
+</div>
+
+<script src="../mock.js"></script><script src="../static/app.js"></script></body></html>
