@@ -2859,3 +2859,5 @@ document.addEventListener("keydown",e=>{
   const fp=document.getElementById("filepanel");
   if(fp?.classList.contains("open")){fp.classList.remove("open");return}
 });
+
+try{document.body.appendChild(document.getElementById("ctxpop"))}catch(e){}

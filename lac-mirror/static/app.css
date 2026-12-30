@@ -523,3 +523,10 @@ input[type=checkbox]{accent-color:#ececf1}
 #gear.on{background:#ececf1!important;color:#000!important}
 #ctxpop{position:fixed!important;z-index:200!important}
 #settings{position:relative;z-index:1}
+#input:focus{border-color:#3f3f46!important}
+#send{border-color:var(--border)}
+.chat .acts{opacity:0}
+.chat:hover .acts,.chat:focus-within .acts{opacity:1}
+.chat.on .acts{opacity:0}
+.chat.on:hover .acts{opacity:1}
+#ctxpop{background:#0a0a0a!important}
