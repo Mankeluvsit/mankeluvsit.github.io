@@ -5,7 +5,7 @@
 <title>Local AI Chat</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2222%22 fill=%22%23052e16%22/><text x=%2250%25%22 y=%2268%25%22 text-anchor=%22middle%22 font-size=%2262%22 fill=%22%2322c55e%22>◈</text></svg>">
 <meta name="theme-color" content="#000000">
-<link rel="stylesheet" href="static/app.css"><link rel="manifest" href="static/manifest.json"></head><body><svg id="icons" hidden aria-hidden="true"><symbol id="i-x" viewBox="0 0 16 16"><path d="M4 4l8 8M12 4l-8 8"/></symbol><symbol id="i-plus" viewBox="0 0 16 16"><path d="M8 3v10M3 8h10"/></symbol><symbol id="i-check" viewBox="0 0 16 16"><path d="M3 8.5l3 3 7-7"/></symbol></svg><div id="scrim"></div>
+<link rel="stylesheet" href="/static/app.css"><link rel="manifest" href="/static/manifest.json"></head><body><svg id="icons" hidden aria-hidden="true"><symbol id="i-x" viewBox="0 0 16 16"><path d="M4 4l8 8M12 4l-8 8"/></symbol><symbol id="i-plus" viewBox="0 0 16 16"><path d="M8 3v10M3 8h10"/></symbol><symbol id="i-check" viewBox="0 0 16 16"><path d="M3 8.5l3 3 7-7"/></symbol></svg><div id="scrim"></div>
 <aside id="side">
   <div id="resizer"></div>
   <h1><span class="brand">◈ LOCAL AI</span><button class="ghost" id="sideclose" style="display:none" aria-label="Close sidebar">×</button></h1>
@@ -69,7 +69,7 @@
   </div>
   <div id="offlinebar" role="alert" style="display:none;background:#3a2a05;color:#fbbf24;padding:8px 14px;font-size:13px;border-bottom:1px solid #92400e"></div>
   <div id="msgs" role="log" aria-label="Conversation"><div id="stickyprompt"></div><div class="wrap" id="msgwrap"></div></div>
-  <div id="sysrow"><textarea id="sys" rows="3" aria-label="System prompt"></textarea></div>
+  <div id="sysrow"><div style="display:flex;justify-content:space-between;align-items:center;height:28px;padding:0 10px"><span>System prompt</span><button id="sysclose" aria-label="Close system prompt">×</button></div><textarea id="sys" rows="3" aria-label="System prompt"></textarea></div>
   <div id="planbanner">
     <span class="ptext"><b>Plan mode active</b> — read &amp; search only. File writes, edits, and shell commands are locked.</span>
     <button id="execplanbtn">Build &amp; Execute</button>
@@ -139,4 +139,4 @@
   <div class="box"><input id="palinput" placeholder="Type a command…"><div id="pallist"></div></div>
 </div>
 
-<script src="mock.js"></script><script src="static/app.js"></script></body></html>
+<script src="/static/app.js"></script></body></html>

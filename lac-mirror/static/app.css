@@ -1347,3 +1347,10 @@ pre{border-color:var(--line-1,#232326)}
 #resizer{right:0;width:4px}
 #canvastitle{color:var(--fg-2,#a1a1aa)}
 #composer{position:relative;z-index:60}
+/* Gemini round 2 */
+.modalov .modal,#pluginsmodal>div,.modal{background:var(--bg-1,#09090b)!important;border:1px solid var(--line-1,#232326)!important;border-radius:12px!important}
+#canvastitle{color:var(--fg-2,#a1a1aa)!important}
+#planbanner.open~#composer #acpop,#acpop{bottom:calc(100% + 51px)}
+#sysrow{border-top:1px solid var(--line-1,#232326)}
+#bar>*:last-child{margin-left:auto}
+.acts{border-color:var(--line-1,#232326)!important}
