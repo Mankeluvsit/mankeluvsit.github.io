@@ -540,3 +540,9 @@ body.generating #bar::after{height:1px;background:linear-gradient(90deg,transpar
 #ctxtext,#vrambadge,.cmeta,#activity,#belist{font-variant-numeric:tabular-nums}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 .ico{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;flex:none;vertical-align:-2px}
+#bar:after{opacity:0!important;background:none!important}
+body.generating #bar:after{opacity:1!important;height:1px!important;
+ background:linear-gradient(90deg,transparent,#52525b,#ececf1,#52525b,transparent)!important;
+ background-size:200% 100%!important;animation:shimmer 1.4s linear infinite!important}
+#canvas header{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+#cvclose{order:99;margin-left:auto}
