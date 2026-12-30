@@ -1337,3 +1337,13 @@ input[type=number]::-webkit-inner-spin-button{opacity:.4}
  .cmphead select{min-width:0;flex:1}
 }
 @media(max-width:700px){.cmpbar{flex-wrap:wrap;gap:8px}}
+/* Gemini audit 2026-12-29 fixes */
+pre{border-color:var(--line-1,#232326)}
+#execplanbtn{border-color:var(--warn-line,#854d0e);background:var(--bg-2,#121214);color:var(--fg-1,#f4f4f5)}
+#vrambadge{border:1px solid var(--line-1,#232326)}
+#imgchip:empty,#tokest:empty{display:none}
+#statusbar>span:empty{display:none}
+.modalov .modal,#pluginsmodal>div{background:var(--bg-1,#09090b);border-color:var(--line-1,#232326)}
+#resizer{right:0;width:4px}
+#canvastitle{color:var(--fg-2,#a1a1aa)}
+#composer{position:relative;z-index:60}
