@@ -1325,3 +1325,5 @@ pre .codeacts button{position:static!important;opacity:.7}
 .cvrow2 button{padding:4px 8px}
 #model,#model2,#submodel{width:240px;text-overflow:ellipsis;overflow:hidden}
 body.mode-create #modechip,.preset[data-p="create"].on{background:#ececf1!important;color:#000!important;border-color:#ececf1!important}
+#temp{width:72px}
+input[type=number]::-webkit-inner-spin-button{opacity:.4}

@@ -2869,6 +2869,8 @@ document.addEventListener("keydown",e=>{
   if(sr&&sr.style.display==="block"){sr.style.display="none";return}
   const cv=document.getElementById("canvas");
   if(cv?.classList.contains("open")){cv.classList.remove("open");return}
+  const st=document.getElementById("settings");
+  if(st&&st.style.display!=="none"&&st.offsetParent!==null){st.style.display="none";return}
   const fp=document.getElementById("filepanel");
   if(fp?.classList.contains("open")){fp.classList.remove("open");return}
 });
