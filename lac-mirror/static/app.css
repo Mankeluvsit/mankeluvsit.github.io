@@ -495,3 +495,7 @@ pre .codebtns,pre button{opacity:.55!important}
 #side-actions button{min-width:0;padding-left:8px;padding-right:8px}
 .chat .acts{align-items:center}
 #vrambadge{min-width:92px;text-align:center}
+#palette .box,#pallist,#palette .item{background:#0a0a0a!important}
+#palette .item.sel,#palette .item:hover{background:#1f1f1f!important}
+.chat{align-items:center}
+.chat .acts{align-self:center}

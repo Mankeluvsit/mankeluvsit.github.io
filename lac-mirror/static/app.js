@@ -144,7 +144,7 @@ function md(s){
       const run=(lang==="python"||lang==="py"||lang==="bash"||lang==="sh")
         ?'<button class="runbtn" data-action="run-code" data-lang="'+esc(lang)+'">▶ run</button>'
         :((lang==="html"||lang==="svg")?'<button class="runbtn" data-action="preview-html">👁 preview</button>':"");
-      const openCv='<button class="canvasbtn" data-action="open-canvas" data-lang="'+esc(lang)+'">◧ canvas</button>';
+      const openCv='<button class="canvasbtn" data-action="open-canvas" data-lang="'+esc(lang)+'">canvas</button>';
       let code;
       if(["python","py","js","javascript","bash","sh","ts","typescript"].includes(lang)){
         const re=/(#[^\n]*|\/\/[^\n]*)|("[^"\n]*"|'[^'\n]*')|\b(def|class|return|import|from|if|else|elif|for|while|function|const|let|var|async|await|echo|then|fi|do|done|try|except|finally)\b|\b(\d+(?:\.\d+)?)\b/g;
@@ -312,10 +312,10 @@ function chatItemHtml(c){
     '<span class="ctitle">'+(c.pinned?'<span class="pin">•</span> ':"")+esc(c.title)+'</span>'+
     '<span class="cmeta">'+chatMeta(c)+'</span>'+
     '<span class="acts">'+
-      '<span data-pin="'+esc(c.id)+'" title="Pin">⚲</span>'+
+      '<span data-pin="'+esc(c.id)+'" title="Pin">pin</span>'+
       '<span data-fld="'+esc(c.id)+'" title="Move to folder">▸</span>'+
-      '<span data-ren="'+esc(c.id)+'" title="Rename">✎</span>'+
-      '<span data-dup="'+esc(c.id)+'" title="Duplicate">⧉</span>'+
+      '<span data-ren="'+esc(c.id)+'" title="Rename">ren</span>'+
+      '<span data-dup="'+esc(c.id)+'" title="Duplicate">dup</span>'+
       '<span data-arc="'+esc(c.id)+'" title="'+(c.archived?"Unarchive":"Archive")+'">▽</span>'+
       '<span class="x" data-x="'+esc(c.id)+'" title="Delete">×</span>'+
     '</span></div>';
@@ -441,7 +441,7 @@ function render(){
       '<div class="meta">'+
         '<button data-action="copy-msg" data-msg="'+i+'" title="Copy message">copy</button>'+
         '<button data-action="edit-msg" data-msg="'+i+'" title="Edit &amp; fork branch">edit</button>'+
-        (isLastAsst?'<button data-action="regen" title="Regenerate response as new branch">↻ regen</button>':"")+
+        (isLastAsst?'<button data-action="regen" title="Regenerate response as new branch">regen</button>':"")+
         (m.role==="assistant"&&retryOpts?'<select data-retry="'+i+'" title="Retry with another model"><option value="">retry with…</option>'+retryOpts+'</select>':"")+
         '<button data-action="star-msg" data-msg="'+i+'" title="Star message">'+(m.star?"⭐":"☆")+'</button>'+
         '<button data-action="speak-msg" data-msg="'+i+'" title="Read aloud (TTS)">Speak</button>'+
@@ -865,7 +865,7 @@ $("pluginsbtn").onclick=async()=>{
     const skills=j?.skills?.length?j.skills.map(x=>"• "+x.name+" ("+x.chars+" chars) — "+x.preview).join("\n"):"(none — drop .md files in "+(j?.skills_dir||"~/local-ai-chat/skills")+")";
     const mcp=loading?"Loading MCP tools…":(j?.mcp?.length?j.mcp.map(x=>x.error?"• "+x.server+": ⚠ "+x.error:"• "+x.server+"/"+x.name+" — "+x.description).join("\n"):"(none — add servers to "+(j?.mcp_config||"~/local-ai-chat/mcp.json")+")");
     modal.innerHTML='<div style="background:#0d0d10;border:1px solid #2a2a35;border-radius:16px;max-width:640px;width:92%;max-height:85vh;overflow:auto;padding:20px;line-height:1.55">'+
-      '<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px"><b>Tools, Skills &amp; MCP</b><div style="display:flex;gap:6px"><button class="ghost" id="_plref">↻ Refresh</button><button class="ghost" data-action="close-plugins">×</button></div></div>'+
+      '<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px"><b>Tools, Skills &amp; MCP</b><div style="display:flex;gap:6px"><button class="ghost" id="_plref">Refresh</button><button class="ghost" data-action="close-plugins">×</button></div></div>'+
       '<div style="white-space:pre-wrap;font-size:13px"><b>Built-in tools</b>\nlist_dir, read_file, search_files, git, todo, web_search, fetch_url — free\nwrite_file, edit_file, run_command, memory add — approval-gated (backup + Revert)\n\n<b>Skills</b> — type /skill:name in composer\n'+esc(skills)+'\n\n<b>MCP servers</b>\n'+esc(mcp)+'</div></div>';
     modal.querySelector("#_plref")?.addEventListener("click",async()=>{
       renderPlugModal(j,true);
@@ -2105,14 +2105,14 @@ const PALETTE=[
   ["Set workspace folder","",()=>$("wsbtn").click()],
   ["Browse files","",()=>$("filesbtn")?.click()],
   ["Chat mode","",()=>{preset="chat";$("sys").value=PRESETS.chat;$("temp").value="0.7";applyMode();saveSettings()}],
-  ["</> Code mode","",()=>{preset="code";$("sys").value=PRESETS.code;$("temp").value="0.2";applyMode();saveSettings()}],
+  ["Code mode","",()=>{preset="code";$("sys").value=PRESETS.code;$("temp").value="0.2";applyMode();saveSettings()}],
   ["Create mode","",()=>{preset="create";$("sys").value=PRESETS.create;$("temp").value="0.9";applyMode();saveSettings()}],
   ["Toggle plan mode","",()=>$("planbtn").click()],
   ["Toggle web search","",()=>$("webbtn").click()],
   ["Toggle agent tools","",()=>{$("agent").click()}],
   ["Tools & skills","",()=>$("pluginsbtn").click()],
   ["Compact context","",()=>$("compact").click()],
-  ["⬇ Export chat (.md)","",()=>$("export").click()],
+  ["Export chat (.md)","",()=>$("export").click()],
   ["Settings","",()=>$("gear").click()],
   ["◐ Toggle compact density","",()=>document.body.classList.toggle("compact")],
   ["Clear session approvals","",()=>{sessionAllows.clear();saveSessionAllows();uiAlert("Session approvals cleared.")}],
@@ -2844,3 +2844,5 @@ setTimeout(()=>{try{renderMinimap();renderFollowups()}catch(e){}},1500);
 
 /* dock filepanel inside workspace on desktop */
 try{document.getElementById("workspace")?.appendChild(document.getElementById("filepanel"))}catch(e){}
+
+document.addEventListener("keydown",e=>{if(e.key==="Escape")document.querySelector("[data-action=close-plugins]")?.click()});
