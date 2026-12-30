@@ -1354,3 +1354,6 @@ pre{border-color:var(--line-1,#232326)}
 #sysrow{border-top:1px solid var(--line-1,#232326)}
 #bar>*:last-child{margin-left:auto}
 .acts{border-color:var(--line-1,#232326)!important}
+/* Gemini round 3 */
+#offlinebar{background:rgba(234,179,8,.12)!important}
+#cvprevver:disabled,#cvnextver:disabled{opacity:.4}
