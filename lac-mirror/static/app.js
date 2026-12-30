@@ -71,7 +71,7 @@ function save(){
   for(const c of chats){
     const sig=(c.msgs?.length||0)+":"+(c.title||"")+":"+(c.archived?1:0)+":"+(c.pinned?1:0)+":"+(c.folderId||"")+":"+
       (c.msgs||[]).reduce((n,m)=>n+(m.content||"").length+(m.star?1:0),0);
-    if(c._sig!==sig){c._sig=sig;c.updatedAt=now;c._dirty=true}
+    if(c._sig===undefined){c._sig=sig}else if(c._sig!==sig){c._sig=sig;c.updatedAt=now;c._dirty=true}
   }
   lsSet("lac_chats",chats);
   lsSet("lac_folders",folders);
@@ -142,9 +142,9 @@ function md(s){
       const lang=(parts[i-1]||"").toLowerCase();
       const rawCode=parts[i];
       const run=(lang==="python"||lang==="py"||lang==="bash"||lang==="sh")
-        ?'<button class="runbtn" data-action="run-code" data-lang="'+esc(lang)+'">▶ run</button>'
+        ?'<button class="runbtn" data-action="run-code" data-lang="'+esc(lang)+'">Run</button>'
         :((lang==="html"||lang==="svg")?'<button class="runbtn" data-action="preview-html">👁 preview</button>':"");
-      const openCv='<button class="canvasbtn" data-action="open-canvas" data-lang="'+esc(lang)+'">canvas</button>';
+      const openCv='<button class="canvasbtn" data-action="open-canvas" data-lang="'+esc(lang)+'">Canvas</button>';
       let code;
       if(["python","py","js","javascript","bash","sh","ts","typescript"].includes(lang)){
         const re=/(#[^\n]*|\/\/[^\n]*)|("[^"\n]*"|'[^'\n]*')|\b(def|class|return|import|from|if|else|elif|for|while|function|const|let|var|async|await|echo|then|fi|do|done|try|except|finally)\b|\b(\d+(?:\.\d+)?)\b/g;
@@ -216,7 +216,7 @@ async function runCode(btn,lang){
     if(!out){out=document.createElement("span");out.className="out";btn.parentElement.appendChild(out)}
     out.textContent=res;
   }catch(e){uiAlert("Run failed: "+e.message)}
-  btn.textContent="▶ run";
+  btn.textContent="Run";
 }
 
 /* Tool-call structured cards renderer */

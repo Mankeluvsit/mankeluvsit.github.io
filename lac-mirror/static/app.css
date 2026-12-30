@@ -515,3 +515,9 @@ pre .codebtns,pre button{opacity:.55!important}
 kbd{display:inline-block;padding:1px 6px;font:11px/1.4 ui-monospace,Menlo,monospace;color:var(--text);
  background:var(--surface);border:1px solid #3f3f46;border-radius:4px}
 input[type=checkbox]{accent-color:#ececf1}
+#ctxpop{z-index:90!important}
+#main{min-width:460px}
+.meta select{max-width:130px}
+#acpop .acitem.sel,#acpop .acitem:hover{background:#1f1f1f!important;color:#fff;box-shadow:inset 2px 0 0 var(--text)}
+#palette .box,#pallist{background:#0a0a0a!important}
+#gear.on{background:#ececf1!important;color:#000!important}
