@@ -572,3 +572,7 @@ pre{padding-top:12px}
 #planbanner button{border-color:var(--border)!important}
 #webbtn.on{background:#ececf1!important;color:#000!important;border-color:#ececf1!important}
 #model,#model2,#submodel{width:240px;text-overflow:ellipsis;overflow:hidden}
+#icons,svg[hidden]{display:none!important;position:absolute;width:0;height:0}
+@media(min-width:1024px){#filepanel{border-left-width:0}#filepanel.open{border-left-width:1px}}
+body.mode-create #input{border-color:var(--border)!important}
+body.mode-create #modechip,.preset[data-p="create"].on{background:#ececf1!important;color:#000!important;border-color:#ececf1!important}

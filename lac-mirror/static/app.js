@@ -2832,7 +2832,7 @@ function renderFollowups(){
     d.appendChild(b);}
   $("msgs")?.appendChild(d);
 }
-setInterval(()=>{if(!document.hidden)renderFollowups()},5000);
+setInterval(()=>{if(!document.hidden)renderFollowups()},1000);
 
 // Store as authority for UI flags: sync globals -> store, subscribe logs
 setInterval(()=>{
