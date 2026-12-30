@@ -56,7 +56,7 @@ function updateStatusBar(){
   const ws=activeWorkspace();
   if($("wsbtn"))$("wsbtn").textContent="Workspace: "+ws;
   if($("sb-ws"))$("sb-ws").textContent="ws: "+ws;
-  if($("sb-allow"))$("sb-allow").textContent=sessionAllows.size?("🔓 "+sessionAllows.size+" session allow"+(sessionAllows.size===1?"":"s")):"";
+  if($("sb-allow"))$("sb-allow").textContent=sessionAllows.size?(""+sessionAllows.size+" session allow"+(sessionAllows.size===1?"":"s")):"";
 }
 $("sb-allow")?.addEventListener("click",async()=>{
   if(!sessionAllows.size)return;
@@ -317,7 +317,7 @@ function chatItemHtml(c){
       '<span data-ren="'+esc(c.id)+'" title="Rename">✎</span>'+
       '<span data-dup="'+esc(c.id)+'" title="Duplicate">⧉</span>'+
       '<span data-arc="'+esc(c.id)+'" title="'+(c.archived?"Unarchive":"Archive")+'">▽</span>'+
-      '<span class="x" data-x="'+esc(c.id)+'" title="Delete">✕</span>'+
+      '<span class="x" data-x="'+esc(c.id)+'" title="Delete">×</span>'+
     '</span></div>';
 }
 function bindChatHandlers(){
@@ -352,7 +352,7 @@ function renderSidebar(){
       '<span class="facts">'+
         '<button data-fnew="'+esc(f.id)+'" title="New chat in folder">+</button>'+
         '<button data-fedit="'+esc(f.id)+'" title="Edit folder name / system prompt">⚙</button>'+
-        '<button data-fdel="'+esc(f.id)+'" title="Delete folder">✕</button>'+
+        '<button data-fdel="'+esc(f.id)+'" title="Delete folder">×</button>'+
       '</span></div>'+
       '<div class="folder-list'+(f.collapsed?" collapsed":"")+'">'+fc.map(chatItemHtml).join("")+'</div></div>';
   }
@@ -865,7 +865,7 @@ $("pluginsbtn").onclick=async()=>{
     const skills=j?.skills?.length?j.skills.map(x=>"• "+x.name+" ("+x.chars+" chars) — "+x.preview).join("\n"):"(none — drop .md files in "+(j?.skills_dir||"~/local-ai-chat/skills")+")";
     const mcp=loading?"Loading MCP tools…":(j?.mcp?.length?j.mcp.map(x=>x.error?"• "+x.server+": ⚠ "+x.error:"• "+x.server+"/"+x.name+" — "+x.description).join("\n"):"(none — add servers to "+(j?.mcp_config||"~/local-ai-chat/mcp.json")+")");
     modal.innerHTML='<div style="background:#0d0d10;border:1px solid #2a2a35;border-radius:16px;max-width:640px;width:92%;max-height:85vh;overflow:auto;padding:20px;line-height:1.55">'+
-      '<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px"><b>Tools, Skills &amp; MCP</b><div style="display:flex;gap:6px"><button class="ghost" id="_plref">↻ Refresh</button><button class="ghost" data-action="close-plugins">✕</button></div></div>'+
+      '<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px"><b>Tools, Skills &amp; MCP</b><div style="display:flex;gap:6px"><button class="ghost" id="_plref">↻ Refresh</button><button class="ghost" data-action="close-plugins">×</button></div></div>'+
       '<div style="white-space:pre-wrap;font-size:13px"><b>Built-in tools</b>\nlist_dir, read_file, search_files, git, todo, web_search, fetch_url — free\nwrite_file, edit_file, run_command, memory add — approval-gated (backup + Revert)\n\n<b>Skills</b> — type /skill:name in composer\n'+esc(skills)+'\n\n<b>MCP servers</b>\n'+esc(mcp)+'</div></div>';
     modal.querySelector("#_plref")?.addEventListener("click",async()=>{
       renderPlugModal(j,true);
@@ -917,7 +917,7 @@ function approvalCard(title,detail,scopeKey){
       '<pre style="white-space:pre-wrap;max-height:280px;overflow:auto;background:#070708;border:1px solid #262626;border-radius:10px;padding:10px;font-size:12px;margin:10px 0">'+formatDiff(detail)+"</pre>"+
       '<div style="display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap">'+
       '<button data-no style="border-color:#7f1d1d;color:#fca5a5">⛔ Deny</button>'+
-      (scopeKey?'<button data-sess style="border-color:#06b6d4;color:#a5f3fc;background:#082f3a">🔓 Allow for session ('+esc(scopeKey)+')</button>':"")+
+      (scopeKey?'<button data-sess style="border-color:#06b6d4;color:#a5f3fc;background:#082f3a">Allow for session ('+esc(scopeKey)+')</button>':"")+
       '<button data-yes style="background:#ececf1;border-color:#ececf1;color:#000;font-weight:600">Approve</button></div>';
     const _sections=String(detail).split(/(?=^diff --git )/m).filter(s=>s.startsWith("diff --git"));
     if(_sections.length>1){
@@ -1589,7 +1589,7 @@ function setImage(dataUrl){
       cv.width=Math.round(img.width*scale);cv.height=Math.round(img.height*scale);
       cv.getContext("2d").drawImage(img,0,0,cv.width,cv.height);
       pendingImage=cv.toDataURL("image/webp",0.85);
-      $("imgchip").innerHTML='<img src="'+esc(pendingImage)+'" style="height:32px;border-radius:6px;vertical-align:middle"> <button class="ghost" data-action="clear-image" title="Remove image">✕</button>';
+      $("imgchip").innerHTML='<img src="'+esc(pendingImage)+'" style="height:32px;border-radius:6px;vertical-align:middle"> <button class="ghost" data-action="clear-image" title="Remove image">×</button>';
     };
     img.src=dataUrl;
   }
@@ -1598,7 +1598,7 @@ function setImage(dataUrl){
     body:JSON.stringify({data:dataUrl,mime:(dataUrl.match(/^data:([^;]+)/)||[])[1]||"image/webp"})})
     .then(r=>r.json()).then(j=>{if(j.hash)pendingImageHash=j.hash;
       if(j.deduped)note("Attachment already stored (deduped by hash).")}).catch(()=>{});
-  $("imgchip").innerHTML=dataUrl?'<img src="'+esc(dataUrl)+'" style="height:32px;border-radius:6px;vertical-align:middle"> <button class="ghost" data-action="clear-image" title="Remove image">✕</button>':"";
+  $("imgchip").innerHTML=dataUrl?'<img src="'+esc(dataUrl)+'" style="height:32px;border-radius:6px;vertical-align:middle"> <button class="ghost" data-action="clear-image" title="Remove image">×</button>':"";
 }
 $("attach").onclick=()=>$("file").click();
 $("file").onchange=async e=>{
@@ -2115,7 +2115,7 @@ const PALETTE=[
   ["⬇ Export chat (.md)","",()=>$("export").click()],
   ["Settings","",()=>$("gear").click()],
   ["◐ Toggle compact density","",()=>document.body.classList.toggle("compact")],
-  ["🔓 Clear session approvals","",()=>{sessionAllows.clear();saveSessionAllows();uiAlert("Session approvals cleared.")}],
+  ["Clear session approvals","",()=>{sessionAllows.clear();saveSessionAllows();uiAlert("Session approvals cleared.")}],
   ["Remove empty/test chats","",async()=>{
     const targets=chats.filter(c=>c.msgs.length<=2||/test/i.test(c.title));
     if(!targets.length)return uiAlert("No empty/test chats found.");
@@ -2606,7 +2606,7 @@ function openCompare(leftId,rightQuery){
     '<label title="Web search tools only"><input type="checkbox" id="cmpweb"> Web</label>'+
     '<label title="Each chat gets its own isolated sandbox dir; tools and shell cannot see the real home or the other pane"><input type="checkbox" id="cmpsandbox"> Sandbox</label>'+
     '<span style="color:#888;font-size:12px">one prompt below sends to both panes</span>'+
-    '<button class="ghost" id="cmpclose" style="margin-left:auto">✕ Close</button></div>'+
+    '<button class="ghost" id="cmpclose" style="margin-left:auto">× Close</button></div>'+
     '<div class="cmppanes">'+cmpPaneHtml("L")+cmpPaneHtml("R")+'</div>'+
     '<div class="cmpcomposer"><textarea id="cmpinput" rows="2" placeholder="Prompt for both sides… (Enter sends, Shift+Enter newline)"></textarea>'+
     '<button id="cmpsend">Send to both</button></div>';
@@ -2661,7 +2661,7 @@ function openCompare(leftId,rightQuery){
   $("cmpsandbox").onchange=e=>{sandboxMode=e.target.checked;
     try{localStorage.setItem("lac_sandbox",sandboxMode?"1":"")}catch(_){}};
   $("cmpweb").onchange=e=>{webMode=e.target.checked};
-  $("cmpclose").textContent=location.pathname==="/compare"?"✕ Close tab":"✕ Close";
+  $("cmpclose").textContent=location.pathname==="/compare"?"× Close tab":"× Close";
   $("cmpclose").onclick=()=>{if(location.pathname==="/compare"){window.close()}v.remove();render();renderSidebar()};
   const send=async()=>{
     const text=$("cmpinput").value.trim();if(!text)return;

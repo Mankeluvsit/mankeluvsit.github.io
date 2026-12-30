@@ -487,3 +487,11 @@ pre .codebtns, .codebtns{opacity:.55}
 /* Settings 2-row grid */
 #settings.open{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 #settings select{max-width:220px}
+/* Gemini final-pass fixes */
+#main{min-width:0}
+@media(min-width:1024px){#bar{flex-wrap:wrap}}
+#palette .box,#pallist{background:var(--panel)!important;opacity:1}
+pre .codebtns,pre button{opacity:.55!important}
+#side-actions button{min-width:0;padding-left:8px;padding-right:8px}
+.chat .acts{align-items:center}
+#vrambadge{min-width:92px;text-align:center}
