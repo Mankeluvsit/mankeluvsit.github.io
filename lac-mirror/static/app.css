@@ -1328,3 +1328,12 @@ body.mode-create #modechip,.preset[data-p="create"].on{background:#ececf1!import
 #temp{width:72px}
 input[type=number]::-webkit-inner-spin-button{opacity:.4}
 #temp{width:76px!important}
+.cmppanes{flex-direction:row}
+.cmppane+.cmppane{border-left:2px solid #333;border-top:0}
+@media(max-width:700px){
+ .cmppanes{flex-direction:column}
+ .cmppane+.cmppane{border-left:0;border-top:2px solid #333}
+ .cmphead{flex-wrap:wrap}
+ .cmphead select{min-width:0;flex:1}
+}
+@media(max-width:700px){.cmpbar{flex-wrap:wrap;gap:8px}}
