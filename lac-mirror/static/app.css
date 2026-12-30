@@ -1388,3 +1388,6 @@ pre,pre code{font-size:13px;line-height:1.5;letter-spacing:0}
 :is(#new,.preset.on,#webbtn.on,#send):focus-visible{outline:1px solid var(--fg-1,#f4f4f5);outline-offset:2px}
 .chat:not(.on):hover{background:var(--bg-2,#121214);color:var(--fg-1,#f4f4f5)}
 #ctxpop{transform-origin:top left}#acpop{transform-origin:bottom center}
+.ctitle,.cmeta{line-height:1.35}
+#msgs .body pre{margin:12px 0}
+.codehead .acts{gap:4px}.codehead button:hover{background:var(--bg-2,#121214)}
