@@ -157,7 +157,7 @@ function md(s){
         }
         code+=esc(rawCode.slice(last));
       }else code=esc(rawCode);
-      h+='<pre>'+openCv+run+'<button class="copy" data-action="copy-pre">copy</button><code>'+code+"</code></pre>";
+      h+='<pre>'+openCv+run+'<button class="copy" data-action="copy-pre">Copy</button><code>'+code+"</code></pre>";
     }else if(i%3===0){
       const lines=parts[i].split("\n");let out=[],tbl=[];
       const flushTbl=()=>{
@@ -439,13 +439,13 @@ function render(){
       '<div class="body">'+((m.image||m.imageHash)?'<img src="'+esc(m.image||("/api/attach/"+m.imageHash))+'" style="max-width:min(100%,420px);max-height:320px;object-fit:contain;border-radius:10px;margin-bottom:8px;display:block">':"")+
       (m.content?md(m.content):(aborter&&i===c.msgs.length-1?'<span class="working" style="color:#888">working</span>':(m.toolCards?.length?"":'<span style="color:#888">(no response text — try Regenerate, or turn thinking off)</span>')))+'</div>'+
       '<div class="meta">'+
-        '<button data-action="copy-msg" data-msg="'+i+'" title="Copy message">copy</button>'+
-        '<button data-action="edit-msg" data-msg="'+i+'" title="Edit &amp; fork branch">edit</button>'+
-        (isLastAsst?'<button data-action="regen" title="Regenerate response as new branch">regen</button>':"")+
+        '<button data-action="copy-msg" data-msg="'+i+'" title="Copy message">Copy</button>'+
+        '<button data-action="edit-msg" data-msg="'+i+'" title="Edit &amp; fork branch">Edit</button>'+
+        (isLastAsst?'<button data-action="regen" title="Regenerate response as new branch">Regen</button>':"")+
         (m.role==="assistant"&&retryOpts?'<select data-retry="'+i+'" title="Retry with another model"><option value="">retry with…</option>'+retryOpts+'</select>':"")+
         '<button data-action="star-msg" data-msg="'+i+'" title="Star message">'+(m.star?"⭐":"☆")+'</button>'+
         '<button data-action="speak-msg" data-msg="'+i+'" title="Read aloud (TTS)">Speak</button>'+
-        '<button data-action="fork-msg" data-msg="'+i+'" title="Fork into new chat">fork chat</button>'+
+        '<button data-action="fork-msg" data-msg="'+i+'" title="Fork into new chat">Fork</button>'+
         (m.meta?'<span style="margin-left:4px">'+esc(m.meta)+'</span>':"")+
       '</div></div>';
   }).join(""))
@@ -2054,7 +2054,7 @@ $("impfile").onchange=async e=>{
     chats=[...data,...chats];save();render();uiAlert("Imported "+data.length+" chats.");
   }catch(err){uiAlert("Import failed: "+err.message)}
 };
-$("gear").onclick=()=>{const o=$("settings").classList.toggle("open");$("gear").style.borderColor=o?"#ececf1":""};
+$("gear").onclick=()=>{const o=$("settings").classList.toggle("open");$("gear").classList.toggle("on",o)};
 let fontPx=Math.round(clampNum(lsGet("lac_font",15),12,20,15));
 const applyFont=()=>{document.body.style.fontSize=fontPx+"px";lsSet("lac_font",fontPx)};
 applyFont();
@@ -2545,7 +2545,7 @@ document.addEventListener("click",e=>{
 let _cmpSyncing=false;
 function cmpPaneHtml(side){
   return '<div class="cmppane" id="cmp-'+side+'">'+
-    '<div class="cmphead"><span class="cmpside">'+(side==="L"?"◀ LEFT":"RIGHT ▶")+'</span>'+
+    '<div class="cmphead"><span class="cmpside">'+(side==="L"?"LEFT":"RIGHT ▶")+'</span>'+
     '<select class="cmpchat" aria-label="Chat '+side+'"></select>'+
     '<button class="ghost cmpnew" title="Fresh empty chat in this pane">+ New</button>'+
     '<button class="ghost cmpfork" title="Fork this pane chat">Fork</button>'+

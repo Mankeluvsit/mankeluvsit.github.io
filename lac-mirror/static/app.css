@@ -499,3 +499,19 @@ pre .codebtns,pre button{opacity:.55!important}
 #palette .item.sel,#palette .item:hover{background:#1f1f1f!important}
 .chat{align-items:center}
 .chat .acts{align-self:center}
+/* Gemini deep audit Pass A-C */
+.chat{position:relative;flex-direction:column;align-items:stretch;gap:1px;padding:7px 10px}
+.chat .ctitle{width:100%}
+.chat .cmeta{font-size:11px;color:var(--faint);font-variant-numeric:tabular-nums}
+.chat .acts{position:absolute!important;right:6px;top:50%;transform:translateY(-50%);
+ background:var(--surface2);border:1px solid var(--border);border-radius:6px;padding:2px 5px}
+#ctxwrap:hover{border-color:#3f3f46!important}
+#ctxpop .segbar{width:100%;background:#1a1a1a;border:1px solid var(--border)}
+#ctxpop .row{gap:16px}
+#acpop{left:0;right:0;max-width:none}
+#sysrow{max-width:none;padding:10px 14px;background:var(--panel);border-bottom:1px solid var(--border)}
+#sysrow textarea{resize:vertical;max-height:280px;font-family:ui-monospace,Menlo,monospace;font-size:12.5px;width:100%}
+#gear.on{background:var(--surface2);border-color:#3f3f46;color:var(--text)}
+kbd{display:inline-block;padding:1px 6px;font:11px/1.4 ui-monospace,Menlo,monospace;color:var(--text);
+ background:var(--surface);border:1px solid #3f3f46;border-radius:4px}
+input[type=checkbox]{accent-color:#ececf1}
