@@ -546,3 +546,7 @@ body.generating #bar:after{opacity:1!important;height:1px!important;
  background-size:200% 100%!important;animation:shimmer 1.4s linear infinite!important}
 #canvas header{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
 #cvclose{order:99;margin-left:auto}
+#workspace{overflow-x:hidden;min-width:0}
+#main{min-width:0!important}
+#canvas{max-width:42vw;flex:none}
+@media(max-width:900px){#input::placeholder{color:transparent}}
