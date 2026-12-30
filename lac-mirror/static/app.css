@@ -1403,3 +1403,7 @@ pre,pre code{font-size:13px;line-height:1.5;letter-spacing:0}
 .msg .body th{background:var(--bg-1,#09090b);color:var(--fg-2,#a1a1aa);font-weight:500}
 .msg .body a{color:var(--fg-1,#f4f4f5);text-decoration:underline;text-decoration-color:var(--line-3,#52525b);text-underline-offset:2px}
 .msg .body hr{border:0;border-top:1px solid var(--line-1,#232326);margin:14px 0}
+#filepanel header{height:45px;padding:0 12px}
+#filepath{color:var(--fg-3,#71717a)!important;font-size:12px!important}
+.msg .body tr:last-child td{border-bottom:0}
+#filelist .f:hover{background:var(--bg-2,#121214);color:var(--fg-1,#f4f4f5)}
