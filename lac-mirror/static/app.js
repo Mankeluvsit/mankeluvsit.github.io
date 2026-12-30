@@ -133,7 +133,7 @@ function md(s){
   // fences, which would otherwise split the [[...]] markers apart.
   const childBlocks=[];
   s=String(s||"").replace(/\[\[(🤖|⌨) ([^\]]+)\]\]([\s\S]*?)\[\[\/\]\]/g,(m,ic,title,body)=>{
-    childBlocks.push('<details class="childblock" open><summary><span class="delegbadge">'+(ic==="🤖"?"🤖 DELEGATED":"⌨ SHELL")+'</span><b>'+esc(title)+'</b><span class="done">✓ done</span></summary><div class="body2">'+md(body.trim())+'</div></details>');
+    childBlocks.push('<details class="childblock" open><summary><span class="delegbadge">'+(ic==="🤖"?"DELEGATED":"⌨ SHELL")+'</span><b>'+esc(title)+'</b><span class="done">✓ done</span></summary><div class="body2">'+md(body.trim())+'</div></details>');
     return "\n\n\u0002"+(childBlocks.length-1)+"\u0002\n\n";
   });
   const parts=s.split(/```(\w*)\n?/);let h="";
@@ -386,7 +386,7 @@ function renderSidebar(){
     const f=folders.find(x=>x.id===b.dataset.fedit);if(!f)return;
     const res=await modalBox("<b>Edit folder</b><div style='margin-top:8px'><label style='display:block'>Name</label><input id='_fn' value='"+esc(f.name)+"' style='width:100%;margin-top:3px'></div>"+
       "<div style='margin-top:10px'><label style='display:block'>Custom system prompt (optional)</label><textarea id='_fs' rows='4' style='width:100%;margin-top:3px;background:#070708;color:#eee;border:1px solid #333;border-radius:8px;padding:7px'>"+esc(f.sys||"")+"</textarea></div>"+
-      "<div style='display:flex;gap:8px;margin-top:12px;justify-content:flex-end'><button class='ghost' data-v=''>Cancel</button><button class='ghost' data-savef='1' style='border-color:#22c55e'>Save</button></div>",
+      "<div style='display:flex;gap:8px;margin-top:12px;justify-content:flex-end'><button class='ghost' data-v=''>Cancel</button><button class='ghost' data-savef='1' style='border-color:#3f3f46'>Save</button></div>",
       ov=>{const btn=ov.querySelector("[data-savef]");if(btn)btn.onclick=()=>ov._res({name:ov.querySelector("#_fn").value.trim(),sys:ov.querySelector("#_fs").value.trim()});});
     if(res&&res.name){f.name=res.name;f.sys=res.sys;if(curFolder()?.id===f.id&&f.sys)$("sys").value=f.sys;save();renderSidebar()}
   });
@@ -402,7 +402,7 @@ function renderSidebar(){
 async function assignChatFolder(c){
   const opts='<option value="">(Unfiled)</option>'+folders.map(f=>'<option value="'+esc(f.id)+'"'+(c.folderId===f.id?" selected":"")+'>'+esc(f.name)+'</option>').join("");
   const res=await modalBox("<b>Move chat to folder</b><p style='font-size:12px;color:#999'>"+esc(c.title)+"</p><select id='_mvf' style='width:100%'>"+opts+"</select>"+
-    "<div style='display:flex;gap:8px;margin-top:12px;justify-content:flex-end'><button class='ghost' data-v=''>Cancel</button><button class='ghost' data-mvok='1' style='border-color:#22c55e'>Move</button></div>",
+    "<div style='display:flex;gap:8px;margin-top:12px;justify-content:flex-end'><button class='ghost' data-v=''>Cancel</button><button class='ghost' data-mvok='1' style='border-color:#3f3f46'>Move</button></div>",
     ov=>{const btn=ov.querySelector("[data-mvok]");if(btn)btn.onclick=()=>ov._res(ov.querySelector("#_mvf").value||"__none__")});
   if(res===null||res==="")return;
   c.folderId=res==="__none__"?undefined:res;
@@ -550,7 +550,7 @@ $("vrambadge")?.addEventListener("click",async()=>{
   for(const m of loaded)btns.push('<button class="ghost" data-unl="'+esc(m.name)+'">Unload Ollama: '+esc(m.name)+'</button>');
   if(llamaUp)btns.push('<button class="ghost" data-stopll="1">Stop llama.cpp router</button>');
   if(loaded.length&&!llamaUp)btns.push('<button class="ghost" data-swap="llama" style="border-color:#06b6d4">Unload Ollama &amp; Start llama.cpp</button>');
-  if(llamaUp)btns.push('<button class="ghost" data-swap="ollama" style="border-color:#22c55e">Stop llama.cpp &amp; use Ollama</button>');
+  if(llamaUp)btns.push('<button class="ghost" data-swap="ollama" style="border-color:#3f3f46">Stop llama.cpp &amp; use Ollama</button>');
   btns.push('<button class="ghost" data-v="">Close</button>');
   await modalBox("<b>VRAM Owner (RX 480 8 GiB)</b><p style='white-space:pre-wrap;font-size:12.5px;color:#cbd5e1'>"+esc(lines.join("\n"))+"</p><div style='display:flex;flex-direction:column;gap:7px'>"+btns.join("")+"</div>",ov=>{
     ov.querySelectorAll("[data-unl]").forEach(b=>b.onclick=async()=>{
@@ -866,7 +866,7 @@ $("pluginsbtn").onclick=async()=>{
     const mcp=loading?"Loading MCP tools…":(j?.mcp?.length?j.mcp.map(x=>x.error?"• "+x.server+": ⚠ "+x.error:"• "+x.server+"/"+x.name+" — "+x.description).join("\n"):"(none — add servers to "+(j?.mcp_config||"~/local-ai-chat/mcp.json")+")");
     modal.innerHTML='<div style="background:#0d0d10;border:1px solid #2a2a35;border-radius:16px;max-width:640px;width:92%;max-height:85vh;overflow:auto;padding:20px;line-height:1.55">'+
       '<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px"><b>Tools, Skills &amp; MCP</b><div style="display:flex;gap:6px"><button class="ghost" id="_plref">↻ Refresh</button><button class="ghost" data-action="close-plugins">✕</button></div></div>'+
-      '<div style="white-space:pre-wrap;font-size:13px"><b>Built-in tools</b>\nlist_dir, read_file, search_files, git, todo, web_search, fetch_url — free\nwrite_file, edit_file, run_command, memory add — approval-gated (backup + Revert)\n\n<b>📚 Skills</b> — type /skill:name in composer\n'+esc(skills)+'\n\n<b>🔌 MCP servers</b>\n'+esc(mcp)+'</div></div>';
+      '<div style="white-space:pre-wrap;font-size:13px"><b>Built-in tools</b>\nlist_dir, read_file, search_files, git, todo, web_search, fetch_url — free\nwrite_file, edit_file, run_command, memory add — approval-gated (backup + Revert)\n\n<b>Skills</b> — type /skill:name in composer\n'+esc(skills)+'\n\n<b>MCP servers</b>\n'+esc(mcp)+'</div></div>';
     modal.querySelector("#_plref")?.addEventListener("click",async()=>{
       renderPlugModal(j,true);
       const nj=await loadPlugins(true);
@@ -899,11 +899,11 @@ function modalBox(html,onMount){
 }
 async function uiAlert(msg){await modalBox("<p style='white-space:pre-wrap'>"+esc(msg)+"</p><div style='display:flex;justify-content:flex-end'><button class='ghost' data-v='1'>OK</button></div>")}
 async function uiConfirm(msg){
-  const v=await modalBox("<p style='white-space:pre-wrap'>"+esc(msg)+"</p><div style='display:flex;gap:8px;justify-content:flex-end'><button class='ghost' data-v=''>Cancel</button><button class='ghost' data-v='1' style='border-color:#22c55e;color:#bbf7d0'>Confirm</button></div>");
+  const v=await modalBox("<p style='white-space:pre-wrap'>"+esc(msg)+"</p><div style='display:flex;gap:8px;justify-content:flex-end'><button class='ghost' data-v=''>Cancel</button><button class='ghost' data-v='1' style='border-color:#3f3f46;color:#bbf7d0'>Confirm</button></div>");
   return v==="1";
 }
 async function uiPrompt(msg,def=""){
-  return modalBox("<p>"+esc(msg)+"</p><input value='"+esc(def)+"' style='width:100%;background:#070708;border:1px solid #262626;color:#fff;padding:9px;border-radius:8px'><div style='display:flex;gap:8px;margin-top:12px;justify-content:flex-end'><button class='ghost' data-v=''>Cancel</button><button class='ghost' data-ok='1' style='border-color:#22c55e;color:#bbf7d0'>OK</button></div>");
+  return modalBox("<p>"+esc(msg)+"</p><input value='"+esc(def)+"' style='width:100%;background:#070708;border:1px solid #262626;color:#fff;padding:9px;border-radius:8px'><div style='display:flex;gap:8px;margin-top:12px;justify-content:flex-end'><button class='ghost' data-v=''>Cancel</button><button class='ghost' data-ok='1' style='border-color:#3f3f46;color:#bbf7d0'>OK</button></div>");
 }
 
 /* Approval card with Approve / Allow for session / Deny */
@@ -918,7 +918,7 @@ function approvalCard(title,detail,scopeKey){
       '<div style="display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap">'+
       '<button data-no style="border-color:#7f1d1d;color:#fca5a5">⛔ Deny</button>'+
       (scopeKey?'<button data-sess style="border-color:#06b6d4;color:#a5f3fc;background:#082f3a">🔓 Allow for session ('+esc(scopeKey)+')</button>':"")+
-      '<button data-yes style="background:#14532d;border-color:#22c55e;color:#bbf7d0;font-weight:600">✅ Approve</button></div>';
+      '<button data-yes style="background:#ececf1;border-color:#ececf1;color:#000;font-weight:600">Approve</button></div>';
     const _sections=String(detail).split(/(?=^diff --git )/m).filter(s=>s.startsWith("diff --git"));
     if(_sections.length>1){
       const box=document.createElement("div");
@@ -1064,7 +1064,7 @@ async function agentSend(c,backend,model,webOnly,branchBid,branchIdx){
           card.ms=Math.round(performance.now()-_toolT0);card.output=String(j2.result||j2.error||"(subagent returned no text)");
           if(j2.error||!j2.result)card.status="error";
           sub.msgs[1].content=card.output;sub.msgs[1].meta="subagent done";
-          delegateBlocks+="[[🤖 subagent · "+String(args.task||"subtask").slice(0,60).replace(/[\]]/g,"")+"]]\n"+card.output.slice(0,8000)+"[[/]]\n\n";
+          delegateBlocks+="[[subagent · "+String(args.task||"subtask").slice(0,60).replace(/[\]]/g,"")+"]]\n"+card.output.slice(0,8000)+"[[/]]\n\n";
           asst.content=delegateBlocks;
           delegateBanner(String(args.task||"subtask"),args.model||"coding-free",false,card.status==="error");
           save();render();
@@ -1099,7 +1099,7 @@ async function agentSend(c,backend,model,webOnly,branchBid,branchIdx){
 
 function childChat(kind,title,parentId){
   const c={id:Date.now()+"-"+Math.random().toString(36).slice(2,7),
-    title:(kind==="shell"?"⌨ ":"🤖 ")+title.slice(0,44),msgs:[],child:kind,parent:parentId,
+    title:(kind==="shell"?"⌨ ":"")+title.slice(0,44),msgs:[],child:kind,parent:parentId,
     settings:chatSettings(),workspace:activeWorkspace()};
   chats.unshift(c);save();render();return c;
 }
@@ -1287,7 +1287,7 @@ function slashCmd(c,text){
   if(cmd==="/clear"){c.msgs=[];save();render();return}
   if(cmd==="/compact")return $("compact").click();
   if(["/code","/chat","/create","/codex"].includes(cmd)){preset=cmd.slice(1);$("sys").value=PRESETS[preset];$("temp").value=(+MODEINFO[preset].temp).toFixed(2);applyMode();saveSettings();return note("Mode: **"+preset+"**")}
-  if(cmd==="/plan"){$("planbtn").click();return note(planMode?"📋 **Plan mode on** — read/search only.":"🔨 **Build mode** — full agent tools with approvals.")}
+  if(cmd==="/plan"){$("planbtn").click();return note(planMode?"**Plan mode on** — read/search only.":"**Build mode** — full agent tools with approvals.")}
   if(cmd==="/agent"){$("agent").checked=!$("agent").checked;if(!$("agent").checked){planMode=false;$("planbtn").classList.remove("on");applyMode()}saveSettings();return note("Agent tools: **"+($("agent").checked?"on":"off")+"**")}
   if(cmd==="/web"){$("webbtn").click();return note("Web search: **"+(webMode?"on":"off")+"**")}
   if(cmd==="/workspace"){if(arg){setWorkspace(arg);return note("Workspace: `"+activeWorkspace()+"`")}return $("wsbtn").click()}
@@ -1297,7 +1297,7 @@ function slashCmd(c,text){
   if(cmd==="/skill")return editSkill(arg||undefined);
   if(cmd==="/export")return arg==="html"?exportHtml():$("export").click();
   if(cmd==="/archived"){showArchived=!showArchived;renderSidebar();return uiAlert(showArchived?"Showing archived chats.":"Archived chats hidden.")}
-  if(cmd==="/privacy")return fetch("/api/privacy",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({lock:arg!=="off"})}).then(r=>r.json()).then(j=>uiAlert(j.privacy_lock?"🔒 Privacy lock ON — LiteLLM and web search blocked.":"Privacy lock off."));
+  if(cmd==="/privacy")return fetch("/api/privacy",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({lock:arg!=="off"})}).then(r=>r.json()).then(j=>uiAlert(j.privacy_lock?"Privacy lock ON — LiteLLM and web search blocked.":"Privacy lock off."));
   if(cmd==="/maintain")return fetch("/api/maintain",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({approved:true})}).then(r=>r.json()).then(j=>uiAlert("DB integrity: "+j.integrity+"\n"+j.bytes_before+" → "+j.bytes_after+" bytes"));
   if(cmd==="/undo"){c.msgs=c.msgs.slice(0,-2);save();render();return}
   if(cmd==="/trash"){
@@ -1959,7 +1959,7 @@ async function loadTodos(){
       body:JSON.stringify({name:"todo",args:{action:"list"},approved:false})});
     const t=(await r.json()).result;
     const panel=$("todopanel");
-    if(t&&t!=="(no todos)"){panel.style.display="block";panel.innerHTML="<b>📋 Todos</b><br>"+esc(t).replace(/\n/g,"<br>")}
+    if(t&&t!=="(no todos)"){panel.style.display="block";panel.innerHTML="<b>Todos</b><br>"+esc(t).replace(/\n/g,"<br>")}
     else panel.style.display="none";
   }catch(e){}
 }
@@ -2054,7 +2054,7 @@ $("impfile").onchange=async e=>{
     chats=[...data,...chats];save();render();uiAlert("Imported "+data.length+" chats.");
   }catch(err){uiAlert("Import failed: "+err.message)}
 };
-$("gear").onclick=()=>{const o=$("settings").classList.toggle("open");$("gear").style.borderColor=o?"#22c55e":""};
+$("gear").onclick=()=>{const o=$("settings").classList.toggle("open");$("gear").style.borderColor=o?"#ececf1":""};
 let fontPx=Math.round(clampNum(lsGet("lac_font",15),12,20,15));
 const applyFont=()=>{document.body.style.fontSize=fontPx+"px";lsSet("lac_font",fontPx)};
 applyFont();
@@ -2101,22 +2101,22 @@ document.addEventListener("keydown",e=>{
 /* Command palette */
 const PALETTE=[
   ["+ New chat","Ctrl+K",()=>newChat()],
-  ["📁 New folder / project","",()=>$("newfolder").click()],
+  ["New folder / project","",()=>$("newfolder").click()],
   ["Set workspace folder","",()=>$("wsbtn").click()],
-  ["📁 Browse files","",()=>$("filesbtn")?.click()],
+  ["Browse files","",()=>$("filesbtn")?.click()],
   ["Chat mode","",()=>{preset="chat";$("sys").value=PRESETS.chat;$("temp").value="0.7";applyMode();saveSettings()}],
   ["</> Code mode","",()=>{preset="code";$("sys").value=PRESETS.code;$("temp").value="0.2";applyMode();saveSettings()}],
-  ["✨ Create mode","",()=>{preset="create";$("sys").value=PRESETS.create;$("temp").value="0.9";applyMode();saveSettings()}],
-  ["📋 Toggle plan mode","",()=>$("planbtn").click()],
+  ["Create mode","",()=>{preset="create";$("sys").value=PRESETS.create;$("temp").value="0.9";applyMode();saveSettings()}],
+  ["Toggle plan mode","",()=>$("planbtn").click()],
   ["Toggle web search","",()=>$("webbtn").click()],
-  ["🤖 Toggle agent tools","",()=>{$("agent").click()}],
-  ["🧩 Tools & skills","",()=>$("pluginsbtn").click()],
-  ["🗜 Compact context","",()=>$("compact").click()],
+  ["Toggle agent tools","",()=>{$("agent").click()}],
+  ["Tools & skills","",()=>$("pluginsbtn").click()],
+  ["Compact context","",()=>$("compact").click()],
   ["⬇ Export chat (.md)","",()=>$("export").click()],
-  ["⚙ Settings","",()=>$("gear").click()],
+  ["Settings","",()=>$("gear").click()],
   ["◐ Toggle compact density","",()=>document.body.classList.toggle("compact")],
   ["🔓 Clear session approvals","",()=>{sessionAllows.clear();saveSessionAllows();uiAlert("Session approvals cleared.")}],
-  ["🧹 Remove empty/test chats","",async()=>{
+  ["Remove empty/test chats","",async()=>{
     const targets=chats.filter(c=>c.msgs.length<=2||/test/i.test(c.title));
     if(!targets.length)return uiAlert("No empty/test chats found.");
     if(!await uiConfirm("Remove "+targets.length+" empty or 'test' chats?\n\n"+targets.slice(0,8).map(c=>"• "+c.title).join("\n")))return;
@@ -2327,7 +2327,7 @@ function multiFileCard(m){
   });
   const names=Object.keys(files);
   if(names.length<1)return "";
-  return '<div class="tcard ok" style="padding:10px 12px"><b>📁 '+names.length+' files changed</b>'+
+  return '<div class="tcard ok" style="padding:10px 12px"><b>'+names.length+' files changed</b>'+
     names.map(n=>'<div style="font-size:12.5px;color:#cbd5e1">'+esc(n)+(files[n]>1?" ×"+files[n]:"")+"</div>").join("")+
     '<button class="ghost" style="margin-top:8px" data-action="revert-all">↩ Revert all edits in chat</button></div>';
 }
@@ -2336,7 +2336,7 @@ async function openEditor(title,initial,onSave){
   const v=await modalBox("<b>"+esc(title)+"</b>"+
     "<textarea style='width:100%;height:46vh;background:#070708;border:1px solid #262626;color:#fff;padding:9px;border-radius:8px;margin-top:10px;font-family:monospace;font-size:12.5px'>"+esc(initial)+"</textarea>"+
     "<div style='display:flex;gap:8px;margin-top:12px;justify-content:flex-end'><button class='ghost' data-v=''>Cancel</button>"+
-    "<button class='ghost' data-ok='1' style='border-color:#22c55e;color:#bbf7d0'>Save (backup kept)</button></div>");
+    "<button class='ghost' data-ok='1' style='border-color:#3f3f46;color:#bbf7d0'>Save (backup kept)</button></div>");
   if(v===null||v==="")return;
   await onSave(v);
 }
@@ -2446,7 +2446,7 @@ document.addEventListener("paste",e=>{
   if(document.activeElement!==$("input"))return;
   e.preventDefault();
   const lines=t.split("\n");
-  const folded="<details><summary>📋 pasted log ("+lines.length+" lines)</summary>\n\n```\n"+t+"\n```\n</details>";
+  const folded="<details><summary>pasted log ("+lines.length+" lines)</summary>\n\n```\n"+t+"\n```\n</details>";
   const inp=$("input");
   inp.value=(inp.value?inp.value+"\n":"")+folded;
   inp.dispatchEvent(new Event("input"));
@@ -2747,7 +2747,7 @@ function delegateBanner(task,model,running,failed){
   if(!el){el=document.createElement("div");el.id="delegatebanner";document.body.appendChild(el)}
   el.className=running?"running":(failed?"failed":"done");
   el.innerHTML='<div class="neonbar"></div><div class="dbtext">'+
-    (running?'🤖 <b>DELEGATED</b> — subagent working':'🤖 <b>DELEGATED</b> — subagent '+(failed?'failed':'done ✓'))+
+    (running?'<b>DELEGATED</b> — subagent working':'<b>DELEGATED</b> — subagent '+(failed?'failed':'done ✓'))+
     ' <span class="dbmodel">'+esc(model)+'</span><div class="dbtask">'+esc(task.slice(0,140))+'</div></div>';
   el.hidden=false;
   document.querySelectorAll(".msg.assistant").forEach((m,i,all)=>{
@@ -2841,3 +2841,6 @@ async function agentSendCtx(ctx){
 }
 
 setTimeout(()=>{try{renderMinimap();renderFollowups()}catch(e){}},1500);
+
+/* dock filepanel inside workspace on desktop */
+try{document.getElementById("workspace")?.appendChild(document.getElementById("filepanel"))}catch(e){}
