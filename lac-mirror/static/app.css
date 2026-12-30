@@ -550,3 +550,7 @@ body.generating #bar:after{opacity:1!important;height:1px!important;
 #main{min-width:0!important}
 #canvas{max-width:42vw;flex:none}
 @media(max-width:900px){#input::placeholder{color:transparent}}
+#canvastitle{min-width:120px;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#canvas header{row-gap:6px}
+pre{padding-top:34px}
+pre .codebtns{top:4px;right:6px}
