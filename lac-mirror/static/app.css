@@ -1383,3 +1383,8 @@ body{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
 pre{line-height:1.5;tab-size:2}
 #chats .chat:not(.on):hover,#chats .chat.on{background-color:var(--bg-2,#121214)}
 ::selection{background:rgba(244,244,245,.18);color:#f4f4f5}
+.cmeta{font-variant-numeric:tabular-nums}
+pre,pre code{font-size:13px;line-height:1.5;letter-spacing:0}
+:is(#new,.preset.on,#webbtn.on,#send):focus-visible{outline:1px solid var(--fg-1,#f4f4f5);outline-offset:2px}
+.chat:not(.on):hover{background:var(--bg-2,#121214);color:var(--fg-1,#f4f4f5)}
+#ctxpop{transform-origin:top left}#acpop{transform-origin:bottom center}
