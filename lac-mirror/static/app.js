@@ -9,7 +9,7 @@ const PRESETS={
   create:"You are a creative collaborator running locally. Generate original ideas, writing, and designs. Be specific and vivid, offer variations, and build on Adam's direction instead of asking many questions."
 };
 const MODEINFO={
-  chat:{icon:"",label:"chat",temp:"0.7",ph:"Message your local model…  (! shell · @file · /cmd · /skill:)"},
+  chat:{icon:"",label:"chat",temp:"0.7",ph:"Message… (! @ /)"},
   code:{icon:"</>",label:"code",temp:"0.2",ph:"Describe the code to write or fix…  (! shell · @file · /cmd · /skill:)"},
   create:{icon:"✨",label:"create",temp:"0.9",ph:"What shall we create?…  (! shell · @file · /cmd · /skill:)"},
   codex:{icon:"◈",label:"codex",temp:"0.2",ph:"Task for the coding agent…  (! shell · @file · /cmd · /skill:)"}
@@ -453,6 +453,7 @@ function render(){
     ["Explain what is running on my Bazzite box right now","Write a Python script to organize my Downloads folder","Search the web for the latest llama.cpp release","Brainstorm names for a voxel city builder game"].map(t=>'<span class="chip" data-action="suggest">'+esc(t)+"</span>").join("")+"</div></div>"
     :'<p style="color:#888;padding:24px">No chat selected. Hit New chat, pick a model, and go.</p>');
   $("msgs").scrollTop=$("msgs").scrollHeight;
+  try{renderFollowups()}catch(e){}
 }
 function copyMsg(i){const c=cur();if(c&&c.msgs[i])navigator.clipboard.writeText(c.msgs[i].content||"")}
 function regenLast(){
